@@ -1,0 +1,13 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: publisher
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+
+demo:
+  my:
+    pubsub: demo-my-pubsub
