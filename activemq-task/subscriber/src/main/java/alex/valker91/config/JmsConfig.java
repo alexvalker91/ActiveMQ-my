@@ -5,9 +5,11 @@ import org.apache.activemq.ActiveMQConnectionFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 
 @Configuration
+@EnableJms
 public class JmsConfig {
 
     @Value("${spring.activemq.broker-url}")
@@ -18,6 +20,9 @@ public class JmsConfig {
 
     @Value("${spring.activemq.password}")
     private String brokerPassword;
+
+    @Value("${demo.durableClientId}")
+    private String durableClientId;
 
     @Bean
     public ActiveMQConnectionFactory connectionFactory() {
@@ -33,6 +38,7 @@ public class JmsConfig {
         DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
         factory.setPubSubDomain(true);
+        factory.setSubscriptionDurable(false);
         return factory;
     }
 
@@ -41,6 +47,8 @@ public class JmsConfig {
         DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
         factory.setPubSubDomain(true);
+        factory.setClientId(durableClientId);
+        factory.setSubscriptionDurable(true);
         return factory;
     }
 }
