@@ -20,4 +20,10 @@ public class MyController {
         myPublisher.publishMessage(message);
         return ResponseEntity.ok("published: " + message);
     }
+
+    @PostMapping("/request")
+    public ResponseEntity<String> sendRequest(@RequestParam(name = "message") String message) {
+        String response = myPublisher.publishAndReceiveMessage(message);
+        return ResponseEntity.ok("Response: " + response);
+    }
 }

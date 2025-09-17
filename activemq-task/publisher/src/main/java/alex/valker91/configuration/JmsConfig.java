@@ -38,4 +38,13 @@ public class JmsConfig {
         template.setPubSubDomain(true);
         return template;
     }
+
+    @Bean
+    @Qualifier("tempQueueJmsTemplate")
+    public JmsTemplate tempQueueJmsTemplate(ActiveMQConnectionFactory connectionFactory) {
+        JmsTemplate template = new JmsTemplate(connectionFactory);
+        template.setConnectionFactory(connectionFactory);
+        template.setPubSubDomain(false);
+        return template;
+    }
 }
