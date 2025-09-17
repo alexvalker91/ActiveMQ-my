@@ -1,0 +1,30 @@
+загрузка имеджа:
+docker run -p 61616:61616 -p 8161:8161 apache/activemq-classic
+
+урл для ActtiveMQ: http://localhost:8161/index.html
+    user: admin
+    password: admin
+Запросы пример:
+    POST "http://localhost:8080/queue?message=TestQueueMessage"
+    POST "http://localhost:8080/topic?message=TestTopicMessage"
+----------------------------------
+Durable vs Non-durable
+Durable (устойчивая):
+ - Сообщения сохраняются на брокере, даже если подписчик временно отключен.
+ - Требует уникального имени подписки (subscriptionName) для восстановления состояния.
+ - Используется для важных данных, которые нельзя потерять.
+Non-durable (неустойчивая):
+ - Сообщения доставляются только активным подписчикам; если подписчик отключен, они теряются.
+ - Не сохраняет состояние подписки, работает временно во время соединения.
+ - Подходит для менее критичных данных или временных задач.
+Ключевая разница: устойчивость хранения сообщений!
+*******************************
+Durable подписка работает только для топиков и требует clientId + subscription (имя durable-подписки).
+Non-durable — без clientId и subscription, сообщения, отправленные во время оффлайна, не накапливаются.
+*******************************
+Примере используется non-durable подписка, поэтому параметр subscription не указывается, так как такой тип подписки 
+не требует сохранения состояния и уникального идентификатора подписки на стороне брокера сообщений.
+-----------------------------------
+First task: 'Implement publish/subscribe interaction between two applications. Check durable vs non-durable subscription.'
+Example POST http://localhost:8081/publish?message=TestTopicMessagenew0000000
+-----------------------------------
