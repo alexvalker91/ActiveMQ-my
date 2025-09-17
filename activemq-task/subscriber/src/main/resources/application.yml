@@ -10,6 +10,8 @@ demo:
   durableClientId: subscriber-durable-client
   my:
     pubsub: demo-my-pubsub
+    request:
+      queue: demo.my.request.queue
 
 
 logging:

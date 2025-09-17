@@ -11,3 +11,5 @@ spring:
 demo:
   my:
     pubsub: demo-my-pubsub
+    request:
+      queue: demo.my.request.queue

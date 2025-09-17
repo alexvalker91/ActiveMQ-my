@@ -51,4 +51,12 @@ public class JmsConfig {
         factory.setSubscriptionDurable(true);
         return factory;
     }
+
+    @Bean(name = "onQueueListener")
+    public DefaultJmsListenerContainerFactory queueListenerContainerFactory(ConnectionFactory connectionFactory) {
+        DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
+        factory.setConnectionFactory(connectionFactory);
+        factory.setPubSubDomain(false);
+        return factory;
+    }
 }

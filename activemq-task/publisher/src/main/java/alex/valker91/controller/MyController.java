@@ -20,4 +20,11 @@ public class MyController {
         myPublisher.publishMessage(message);
         return ResponseEntity.ok("published: " + message);
     }
+
+    @PostMapping("/request-reply")
+    public ResponseEntity<String> requestReply(@RequestParam(name = "message") String message,
+                                               @RequestParam(name = "timeoutMilliSec", required = false, defaultValue = "5000") long timeoutMilliSec) {
+        String reply = myPublisher.requestReply(message, timeoutMilliSec);
+        return ResponseEntity.ok(reply);
+    }
 }
