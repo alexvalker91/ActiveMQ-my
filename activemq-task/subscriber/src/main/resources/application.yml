@@ -9,6 +9,8 @@ spring:
 demo:
   durableClientId: subscriber-durable-client
   my:
+    virtual-topic: VirtualTopic.demo.my.pubsub
+    consumer-group: Consumer.groupA
     pubsub: demo-my-pubsub
     request:
       queue: demo.my.request.queue

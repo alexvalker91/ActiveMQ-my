@@ -24,6 +24,19 @@ public class JmsConfig {
     @Value("${demo.durableClientId}")
     private String durableClientId;
 
+    @Value("${demo.my.virtual-topic}")
+    private String virtualTopicName;
+
+    @Value("${demo.my.consumer-group}")
+    private String consumerGroup;
+
+    @Bean(name = "virtualTopicQueueName")
+    public String virtualTopicQueueName() {
+        String normalizedGroup = consumerGroup.startsWith("Consumer.") ? consumerGroup : ("Consumer." + consumerGroup);
+        String vt = virtualTopicName.startsWith("VirtualTopic.") ? virtualTopicName : ("VirtualTopic." + virtualTopicName);
+        return normalizedGroup + "." + vt;
+    }
+
     @Bean
     public ActiveMQConnectionFactory connectionFactory() {
         ActiveMQConnectionFactory connectionFactory = new ActiveMQConnectionFactory();

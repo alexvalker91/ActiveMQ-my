@@ -17,10 +17,25 @@ public class MyListener {
     @Value("${demo.my.request.queue}")
     private String requestQueue;
 
+    @Value("${demo.my.virtual-topic}")
+    private String virtualTopicName;
+
+    @Value("${demo.my.consumer-group}")
+    private String consumerGroup;
+
     private final JmsTemplate jmsQueueTemplate;
 
     public MyListener(JmsTemplate jmsTemplate) {
         this.jmsQueueTemplate = jmsTemplate;
+    }
+
+    @JmsListener(
+            destination = "#{@virtualTopicQueueName}",
+            containerFactory = "onQueueListener"
+    )
+    public void onVirtualTopicQueue(String message) {
+        String queueName = consumerGroup + "." + virtualTopicName.replace("VirtualTopic.", "");
+        log.info("onVirtualTopicQueue [" + queueName + "] received: " + message);
     }
 
     @JmsListener(

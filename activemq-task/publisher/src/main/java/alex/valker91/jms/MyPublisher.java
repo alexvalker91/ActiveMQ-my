@@ -31,6 +31,13 @@ public class MyPublisher {
     @Value("${demo.my.request.queue}")
     private String requestQueue;
 
+    @Value("${demo.my.virtual-topic}")
+    private String virtualTopicName;
+
+    public void publishVirtualMessage(String message) {
+        jmsTemplate.convertAndSend(virtualTopicName, message);
+    }
+
     public void publishMessage(String message) {
         jmsTemplate.convertAndSend(myPubSub, message);
     }

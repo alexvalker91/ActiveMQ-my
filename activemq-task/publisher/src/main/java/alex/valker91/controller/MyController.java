@@ -21,6 +21,12 @@ public class MyController {
         return ResponseEntity.ok("published: " + message);
     }
 
+    @PostMapping("/publish_virtual")
+    public ResponseEntity<String> publishVirtualMessage(@RequestParam(name = "message") String message) {
+        myPublisher.publishVirtualMessage(message);
+        return ResponseEntity.ok("published: " + message);
+    }
+
     @PostMapping("/request-reply")
     public ResponseEntity<String> requestReply(@RequestParam(name = "message") String message,
                                                @RequestParam(name = "timeoutMilliSec", required = false, defaultValue = "5000") long timeoutMilliSec) {

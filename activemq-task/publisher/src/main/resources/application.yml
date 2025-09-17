@@ -11,5 +11,6 @@ spring:
 demo:
   my:
     pubsub: demo-my-pubsub
+    virtual-topic: VirtualTopic.demo.my.pubsub
     request:
       queue: demo.my.request.queue
