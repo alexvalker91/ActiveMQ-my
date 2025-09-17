@@ -11,6 +11,7 @@ demo:
   my:
     virtual-topic: VirtualTopic.demo.my.pubsub
     consumer-group: Consumer.groupA
+    concurrency: 3
     pubsub: demo-my-pubsub
     request:
       queue: demo.my.request.queue

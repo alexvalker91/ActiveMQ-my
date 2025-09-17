@@ -30,6 +30,9 @@ public class JmsConfig {
     @Value("${demo.my.consumer-group}")
     private String consumerGroup;
 
+    @Value("${demo.my.concurrency:2}")
+    private String concurrency;
+
     @Bean(name = "virtualTopicQueueName")
     public String virtualTopicQueueName() {
         String normalizedGroup = consumerGroup.startsWith("Consumer.") ? consumerGroup : ("Consumer." + consumerGroup);
@@ -70,6 +73,7 @@ public class JmsConfig {
         DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
         factory.setPubSubDomain(false);
+        factory.setConcurrency(concurrency);
         return factory;
     }
 }

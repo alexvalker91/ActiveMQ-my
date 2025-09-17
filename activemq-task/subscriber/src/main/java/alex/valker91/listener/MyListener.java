@@ -38,23 +38,24 @@ public class MyListener {
         log.info("onVirtualTopicQueue [" + queueName + "] received: " + message);
     }
 
-    @JmsListener(
-            destination = "${demo.my.pubsub}",
-            containerFactory = "onNonDurableListener",
-            subscription = "non-durable-sub"
-    )
-    public void onNonDurableListener(String message) {
-        log.info("onNonDurableListener received: " + message);
-    }
-
-    @JmsListener(
-            destination = "${demo.my.pubsub}",
-            containerFactory = "onDurableListener",
-            subscription = "durable-sub"
-    )
-    public void onDurableListener(String message) {
-        log.info("onDurableListener received: " + message);
-    }
+    // TODO Removed conflicting durable and non-durable topic listeners from MyListener
+//    @JmsListener(
+//            destination = "${demo.my.pubsub}",
+//            containerFactory = "onNonDurableListener",
+//            subscription = "non-durable-sub"
+//    )
+//    public void onNonDurableListener(String message) {
+//        log.info("onNonDurableListener received: " + message);
+//    }
+//
+//    @JmsListener(
+//            destination = "${demo.my.pubsub}",
+//            containerFactory = "onDurableListener",
+//            subscription = "durable-sub"
+//    )
+//    public void onDurableListener(String message) {
+//        log.info("onDurableListener received: " + message);
+//    }
 
     @JmsListener(
             destination = "${demo.my.request.queue}",
