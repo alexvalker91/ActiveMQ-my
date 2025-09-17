@@ -35,6 +35,7 @@ public class JmsConfig {
     public JmsTemplate jmsQueueTemplate(ActiveMQConnectionFactory connectionFactory) {
         JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(connectionFactory);
+        template.setPubSubDomain(true);
         return template;
     }
 }

@@ -1,6 +1,7 @@
 package alex.valker91.controller;
 
 import alex.valker91.jms.MyPublisher;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,7 +16,8 @@ public class MyController {
     }
 
     @PostMapping("/publish")
-    public void publishMessage(@RequestParam(name = "message") String message) {
+    public ResponseEntity<String> publishMessage(@RequestParam(name = "message") String message) {
         myPublisher.publishMessage(message);
+        return ResponseEntity.ok("published: " + message);
     }
 }

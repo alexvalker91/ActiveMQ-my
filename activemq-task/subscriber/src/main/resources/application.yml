@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: subscriber
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+
+demo:
+  durableClientId: subscriber-durable-client
+  my:
+    pubsub: demo-my-pubsub
+
+
+logging:
+  level:
+    root: INFO
